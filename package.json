@@ -1,5 +1,5 @@
 {
-  "name": "ziwei_iztro-mcpserver",
+  "name": "@iflow-mcp/ziwei_iztro-mcpserver",
   "version": "1.0.0",
   "description": "MCP server for iztro - a lightweight kit for generating astrolabes for Zi Wei Dou Shu",
   "main": "dist/index.js",
@@ -25,14 +25,15 @@
   "author": "ziwei_iztro-mcpserver",
   "license": "MIT",
   "dependencies": {
-    "iztro": "^2.5.3",
     "@modelcontextprotocol/sdk": "^1.17.0",
-    "axios": "^1.6.0"
+    "axios": "^1.6.0",
+    "iztro": "^2.5.3",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
-    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
     "ts-node": "^10.9.0",
-    "@types/node": "^20.0.0"
+    "typescript": "^5.0.0"
   },
   "files": [
     "dist/**/*",

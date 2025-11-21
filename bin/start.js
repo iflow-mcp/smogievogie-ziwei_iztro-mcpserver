@@ -5,7 +5,7 @@ const { spawn } = require('child_process');
 const path = require('path');
 
 // 启动MCP服务器进程
-const serverProcess = spawn('node', [path.join(__dirname, 'dist', 'index.js')], {
+const serverProcess = spawn('node', [path.join(__dirname, '..', 'dist', 'index.js')], {
   stdio: ['pipe', 'pipe', 'pipe']
 });
 

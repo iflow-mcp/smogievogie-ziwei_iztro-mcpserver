@@ -4,7 +4,7 @@
 import { astro } from 'iztro';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { z, ZodRawShape } from 'zod';
+import { z } from 'zod';
 import axios from 'axios';
 
 // 地理编码接口类型
@@ -238,19 +238,19 @@ const server = new McpServer({
 });
 
 // 定义地理编码工具的输入参数类型
-const GeocodeInputSchema: ZodRawShape = {
+const GeocodeInputSchema = {
   location: z.string().describe('地点名称，如："安徽省合肥市庐江县金牛镇"')
 };
 
 // 定义真太阳时转换工具的输入参数类型
-const ApparentSolarTimeInputSchema: ZodRawShape = {
+const ApparentSolarTimeInputSchema = {
   beijingTime: z.string().describe('北京时间，格式为 YYYY-MM-DD HH:mm:ss'),
   longitude: z.number().describe('经度（东经为正，西经为负）'),
   latitude: z.number().optional().describe('纬度（北纬为正，南纬为负，可选参数）')
 };
 
 // 定义工具的输入参数类型
-const AstrolabeInputSchema: ZodRawShape = {
+const AstrolabeInputSchema = {
   birthday: z.string().describe('用户生日，格式为 YYYY-MM-DD'),
   birthTime: z.number().min(0).max(12).describe('出生时辰序号 (0-12)，早子时为0，丑时为1，寅时为2，卯时为3，辰时为4，巳时为5，午时为6，未时为7，申时为8，酉时为9，戌时为10，亥时为11，晚子时为12'),
   gender: z.enum(['男', '女', 'male', 'female']).describe('性别'),
